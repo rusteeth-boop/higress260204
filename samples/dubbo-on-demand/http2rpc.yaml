@@ -1,0 +1,20 @@
+apiVersion: networking.higress.io/v1
+kind: Http2Rpc
+metadata:
+  name: hello-service
+  namespace: higress-system
+spec:
+  dubbo:
+    service: com.vdian.ms.mock.HelloService
+    version: "1.0.0"
+    group: ""
+    methods:
+    - serviceMethod: sayHello
+      httpPath: /hello
+      httpMethods:
+      - GET
+      - POST
+      params:
+      - paramKey: name
+        paramSource: QUERY
+        paramType: java.lang.String

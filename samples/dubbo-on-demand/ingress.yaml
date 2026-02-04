@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dubbo-hello-test
+  namespace: higress-system
+  annotations:
+    higress.io/destination: "providers:com.vdian.ms.mock.HelloService:1.0.0:.zk-daily"
+    higress.io/rpc-destination-name: hello-service
+spec:
+  ingressClassName: higress
+  rules:
+  - host: dubbo.test.com
+    http:
+      paths:
+      - path: /hello
+        pathType: Prefix
+        backend:
+          resource:
+            apiGroup: networking.higress.io
+            kind: McpBridge
+            name: default

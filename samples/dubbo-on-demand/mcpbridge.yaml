@@ -1,0 +1,11 @@
+apiVersion: networking.higress.io/v1
+kind: McpBridge
+metadata:
+  name: default
+  namespace: higress-system
+spec:
+  registries:
+  - name: zk-daily
+    type: zookeeper
+    domain: zk1.dubbo.daily.idcvdian.com
+    port: 2181
